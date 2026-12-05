@@ -35,3 +35,6 @@ catboost_info/
 # Claude Code / citation-checker local state (not part of the repo)
 .claude/
 .citation-checker/
+
+# Manuscript now lives outside the repo (../manuscript)
+manuscript/
