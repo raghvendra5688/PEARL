@@ -5,7 +5,7 @@ bace_mf,XGBoost,0.5423,0.4774,0.5376,0.5268
 bace_um,CatBoost,0.3895,0.4652,0.44,0.4246
 bace_um,LightGBM,0.4208,0.4848,0.4394,0.4243
 bace_um,XGBoost,0.4291,0.4774,0.4397,0.4192
-bbbp_mf,CatBoost,0.7624,0.7262,0.768,0.7995
+bbbp_mf,CatBoost,0.7624,0.7262,0.768,0.7608
 bbbp_mf,LightGBM,0.7685,0.7331,0.7551,0.7668
 bbbp_mf,XGBoost,0.7834,0.7308,0.7853,0.7789
 caco2_mtr,CatBoost,0.8089,0.8399,0.8331,0.8331

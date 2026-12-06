@@ -4,12 +4,12 @@ Code for the manuscript:
 
 > **PEARL: Parameter-Efficient Adaptation with Retrieval-Augmented Learning for Molecular Property Prediction**
 
-PEARL benchmarks **three chemical language model (CLM) families** — ChemBERTa, MolFormer, and the
-3D SE(3)-equivariant Uni-Mol — under a **four-mode adaptation ladder**, across **seven molecular
+PEARL benchmarks **three chemical language model (CLM) families** - ChemBERTa, MolFormer, and the
+3D SE(3)-equivariant Uni-Mol - under a **four-mode adaptation ladder**, across **seven molecular
 property datasets** spanning binary classification, multi-class classification, and regression.
 Every CLM-based result is checked against three baselines trained **in-house, under the identical
 scaffold split and evaluation protocol**: a PC-only (no-CLM) tree ensemble, Chemprop, and a
-hand-rolled GCN — rather than against numbers cited from other papers.
+hand-rolled GCN - rather than against numbers cited from other papers.
 
 | Mode | Description |
 |------|-------------|
@@ -20,7 +20,7 @@ hand-rolled GCN — rather than against numbers cited from other papers.
 
 | Baseline *(in-house, outside the ladder)* | Description |
 |---|---|
-| **PC-only** | Same PC feature vector as FT Embed+PC, but with **no CLM embedding at all** — isolates how much the CLM contributes over classical descriptors |
+| **PC-only** | Same PC feature vector as FT Embed+PC, but with **no CLM embedding at all** - isolates how much the CLM contributes over classical descriptors |
 | **Chemprop** | D-MPNN graph model, retrained in-house on PEARL's own scaffold splits (not cited from the original Chemprop paper) |
 | **GCN** | Hand-rolled GINConv-based graph model, same in-house protocol as Chemprop |
 
@@ -46,7 +46,7 @@ statistically real or just a point-estimate.
 | **Half-Life** | Regression (plasma half-life, log1p-transformed) | 667 | 70:10:20, scaffold | TDC ADMET Group |
 
 These are the seven datasets reported in the manuscript. The codebase also still contains scripts
-and legacy results for an eighth, earlier dataset, **ClinTox** — it predates the switch to the TDC
+and legacy results for an eighth, earlier dataset, **ClinTox** - it predates the switch to the TDC
 ADMET Group datasets and is no longer part of the paper's headline benchmark, but the pipelines
 still accept it as a `--dataset` option if you want to run it.
 
@@ -86,8 +86,9 @@ PEARL/
 │   │   └── rag/         Uni-Mol RAFE pipeline
 │   ├── gnn/             In-house Chemprop and GCN baselines (all 8 datasets)
 │   ├── eval/            Bootstrapped-CI evaluation + ROC/PR plotting
+│   ├── revision/        Revision experiments E1–E15 (controlled RAFE ablations, full config grid, paired bootstraps)
 │   └── common/          Bootstrap CI utilities, safe model loading, Hugging Face upload scripts
-├── bash/                SLURM job scripts (smiles/, unimol/, gnn/, tdc/, rag_new_datasets/, ft_modelling/)
+├── bash/                SLURM job scripts (smiles/, unimol/, gnn/, tdc/, rag_new_datasets/, ft_modelling/, revision/)
 └── results/
     ├── pc_only/         PC-only baseline results (all 8 datasets) + pc_only_summary.csv
     ├── gnn/             Chemprop and GCN in-house baseline results
@@ -97,6 +98,7 @@ PEARL/
     ├── rag/             SMILES RAFE results
     ├── rag_unimol/       Uni-Mol RAFE results
     ├── summary/         Cross-dataset, cross-method mean±SE summary tables
+    ├── revision/        Outputs of the revision experiments (e1–e3, e04–e15, paired bootstraps, analysis tables)
     └── figures/         Generated ROC/PR/summary plots used in the manuscript
 ```
 
@@ -160,10 +162,10 @@ PEARL/
 
 ---
 
-### PC-only Baseline — No CLM
+### PC-only Baseline - No CLM
 
 Trains Optuna-tuned XGBoost / LightGBM / CatBoost on the 473-dim engineered physicochemical (PC)
-feature vector alone (RDKit descriptors, graph features, Morgan fingerprints, MACCS keys) —
+feature vector alone (RDKit descriptors, graph features, Morgan fingerprints, MACCS keys) -
 **no CLM embedding of any kind**. Computed directly from `data/clean/`, so it requires no
 LoRA-finetuned checkpoint or externally-hosted artifacts. Now covers all seven benchmark datasets
 (plus ClinTox).
@@ -177,7 +179,7 @@ consolidated summary at `results/pc_only/pc_only_summary.csv`.
 
 ---
 
-### Chemprop and GCN — In-house Graph Baselines (`scripts/gnn/`)
+### Chemprop and GCN - In-house Graph Baselines (`scripts/gnn/`)
 
 Retrained in-house on PEARL's own scaffold splits and Optuna search budget, so the
 "does a graph model beat/match the CLM ladder" comparison is a controlled experiment rather than a
@@ -236,6 +238,29 @@ point estimates.
 
 ---
 
+### Revision Experiments (`scripts/revision/`, `bash/revision/`)
+
+Controlled re-runs added in response to peer review: every arm uses the same scaffold splits,
+Optuna protocol (20 trials, 5-fold CV on train) and 5 seeds (42–46), and every difference is a
+paired bootstrap on identical test molecules. Cells are idempotent, so interrupted jobs can simply be resubmitted.
+
+| Script | Purpose |
+|--------|---------|
+| `e01_03_rafe_experiments.py` | Engine for E1 (representation matrix + RAFE group ablations), E2 (retrieval-strategy control), E3 (k sweep) and E15 (full embedding × loss × tree × stage grid) |
+| `e04_fingerprint_baselines.py` | E4: ECFP4/ECFP6/MACCS/RDKit-descriptor baselines under the same protocol |
+| `e05_unimol_3d_vs_ecfp.py` / `e05b_conformer_sensitivity.py` | E5/E5b: Uni-Mol 3D CLS vs ECFP4 contribution; conformer-seed sensitivity |
+| `e06_paired_bootstrap.py` / `e06b_paired_all.py` | E6: paired bootstrap (+ seed pooling) for E1–E5 |
+| `e07_zinc_coverage.py`, `e08_runtime.py`, `e09_selection_audit.py` | ZINC-250k coverage, pipeline cost, best-of-grid selection audit |
+| `e10_when_rafe_helps.py` | When/why RAFE helps (coverage, complementarity, corrected vs broken predictions) |
+| `e11_variants.py` → `e11_analysis.py` | Label-free RAFE variants (V1–V5) and CV-selected comparison |
+| `e13_stored_rafe_replication.py` | Stored RAFE feature tables vs recomputed RAFE |
+| `e15_analysis.py`, `e15_full_tables.py` | Full-grid analysis: CV-selected vs test-oracle configs, same-tree tables |
+| `e12_pareto_plot.py`, `r34_metric_discrepancy.py` | Pareto (performance vs cost) plot; metric-agreement check |
+
+*(`build_response*.py`, `make_response_figures.py` and similar scripts only assemble the reviewer-response documents.)*
+
+---
+
 ### Publishing Models to Hugging Face (`scripts/common/`)
 
 | Script | Purpose |
@@ -256,7 +281,7 @@ Published models: <https://huggingface.co/raghvendramall/pearl-benchmark-models>
 
 Finetuned model checkpoints, ZINC embeddings, and FAISS indices are stored externally, split
 across two locations depending on which datasets they belong to. These are not part of the git
-repository — download/copy them yourself into two directories (named however you like; we suggest
+repository - download/copy them yourself into two directories (named however you like; we suggest
 `PEARL_Extras` and `PEARL_Extras_v2`) and point these two variables at wherever you placed them:
 
 ```bash
@@ -293,7 +318,8 @@ Step 5   RAFE pipeline ────────────┬── 5a  Embed Z
                                     ├── 5c  Extract RAFE features
                                     └── 5d  RAFE modelling
 Step 6   Evaluation                 ── bootstrapped CIs + ROC/PR/summary figures
-Step 7   Publish (optional)         ── upload top-5 models + RAFE FAISS indices to Hugging Face
+Step 7   Revision experiments       ── controlled RAFE ablations (E1–E3), full grid (E15), baselines (E4), paired bootstraps
+Step 8   Publish (optional)         ── upload top-5 models + RAFE FAISS indices to Hugging Face
 ```
 
 For the four TDC ADMET datasets (hERG, DILI, Caco-2, Half-Life), Steps 2–5 use the
@@ -303,7 +329,7 @@ four datasets.
 
 ---
 
-### Step 1 — Data Curation
+### Step 1 - Data Curation
 
 ```bash
 python scripts/data_curation/data_cleaning.py          # BBBP, ClinTox, Flavor
@@ -315,9 +341,9 @@ Output: `data/clean/{dataset}_datasets/{split}_clean.csv` (+ `tdc_dataset_manife
 
 ---
 
-### Step 2 — LoRA Finetuning  [E2E LoRA]
+### Step 2 - LoRA Finetuning  [E2E LoRA]
 
-**SMILES track** — requires a `.env` file at the repo root with `WANDB_API_KEY=<key>`.
+**SMILES track** - requires a `.env` file at the repo root with `WANDB_API_KEY=<key>`.
 
 ```bash
 # Classification: focal loss or weighted loss
@@ -328,7 +354,7 @@ sbatch bash/smiles/run_{dataset}_finetuning_wl.sh
 sbatch bash/smiles/run_{caco2|half_life}_finetuning_huber.sh
 ```
 
-**Uni-Mol track** — generate conformers first.
+**Uni-Mol track** - generate conformers first.
 
 ```bash
 sbatch bash/unimol/run_conformer_gen.sh
@@ -342,7 +368,7 @@ Output: `$PEARL_EXTRAS(_V2)/{focal_loss|weighted_loss|huber_loss}_{DATASET}/{mod
 
 ---
 
-### Step 3 — Extract Finetuned Embeddings
+### Step 3 - Extract Finetuned Embeddings
 
 ```bash
 # SMILES track
@@ -356,7 +382,7 @@ python scripts/unimol/finetuning/unimol_embeddings_new_datasets.py
 
 ---
 
-### Step 4 — FT Embed / FT Embed+PC / PC-only / GNN Baselines
+### Step 4 - FT Embed / FT Embed+PC / PC-only / GNN Baselines
 
 ```bash
 # Merge embeddings + PC features
@@ -383,7 +409,7 @@ Output: `results/ft_embeddings/{Dataset}_{FT|PC_FT}_Results/`,
 
 ---
 
-### Step 5 — RAFE Pipeline  [RAFE]
+### Step 5 - RAFE Pipeline  [RAFE]
 
 ```bash
 # 5a. Embed ZINC-250k
@@ -416,7 +442,7 @@ Output: `data/rag_features{_unimol}/{dataset}/{col_name}_{split}_rag.csv`,
 
 ---
 
-### Step 6 — Evaluation
+### Step 6 - Evaluation
 
 ```bash
 python scripts/common/bootstrap_ci.py --dataset all        # or scripts/eval/bootstrap_ci.py for ad-hoc CSVs
@@ -430,13 +456,38 @@ figures in `results/figures/`.
 
 ---
 
+### Step 7 - Revision Experiments
+
+Requires the Steps 1–5 artifacts (embeddings, RAFE features, FAISS indices). Run from the repo root;
+`bash/revision/00_env_hpc.sh` sets the environment and the `REPO`/`EXTRAS_V1`/`EXTRAS_V2` paths.
+
+```bash
+mkdir -p logs/revision
+# E1–E3: RAFE ablations, retrieval control, k sweep (8 configs, one array task each)
+sbatch bash/revision/10_e1_e3_scaleup.sbatch
+# E15: full configuration grid, 7 datasets x (embedding x loss) x 3 stages x 3 trees x 5 seeds
+sbatch bash/revision/20_e15_full_grid.sbatch
+# E4 baselines, E11 label-free variants
+python scripts/revision/e04_fingerprint_baselines.py
+python scripts/revision/e11_variants.py
+# Paired bootstraps, then analysis tables
+bash bash/revision/30_collect_and_bootstrap.sh
+python scripts/revision/e11_analysis.py
+python scripts/revision/e15_analysis.py && python scripts/revision/e15_full_tables.py
+```
+
+Output: `results/revision/{e1,e2,e3,e04_baselines,e11,e15}/` (per-cell metrics + predictions),
+`results/revision/e06/` (paired bootstraps), `results/revision/{e11_analysis,e15_analysis}/` (summary tables).
+
+---
+
 ## Environment Variables
 
 | Variable          | Default                                              | Purpose                                              |
 |--------------------|-------------------------------------------------------|-------------------------------------------------------|
-| `PEARL_EXTRAS`     | *(none — set to your own `PEARL_Extras` path)*        | Root for large external files — BACE, BBBP, ClinTox, Flavor |
-| `PEARL_EXTRAS_V2`  | *(none — set to your own `PEARL_Extras_v2` path)*     | Root for large external files — hERG, DILI, Caco-2, Half-Life |
-| `WANDB_API_KEY`    | *(none — set in `.env`)*                              | WandB sweep key for LoRA hyperparameter tuning        |
+| `PEARL_EXTRAS`     | *(none - set to your own `PEARL_Extras` path)*        | Root for large external files - BACE, BBBP, ClinTox, Flavor |
+| `PEARL_EXTRAS_V2`  | *(none - set to your own `PEARL_Extras_v2` path)*     | Root for large external files - hERG, DILI, Caco-2, Half-Life |
+| `WANDB_API_KEY`    | *(none - set in `.env`)*                              | WandB sweep key for LoRA hyperparameter tuning        |
 | `RANDOM_SEED`      | `42`                                                   | Global random seed                                    |
 | `N_JOBS`           | half of available CPUs                                 | Parallel jobs for tree-based classifiers              |
 | `OPTUNA_TRIALS`    | `20`                                                   | Optuna hyperparameter trials per model                |
@@ -447,7 +498,7 @@ figures in `results/figures/`.
 
 ## Citation
 
-If you use this code or data, please cite the PEARL manuscript.
+Kavya Agarwal, Sukrit Gupta, Halima Bensmail, and Raghvendra Mall. "PEARL: Parameter-Efficient Adaptation with Retrieval-Augmented Learning for Molecular Property Prediction." Journal of Chemoinformatics, 2026.
 
 ---
 
