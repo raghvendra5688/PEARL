@@ -1,10 +1,10 @@
 # We Benchmarked Chemical Language Models Against a Boring Baseline. The Baseline Kept Winning.
 
-### PEARL — parameter-efficient adaptation, retrieval augmentation, and seven datasets' worth of uncomfortable results. Now accepted at the *Journal of Cheminformatics*.
+### PEARL - parameter-efficient adaptation, retrieval augmentation, and seven datasets' worth of uncomfortable results. Now accepted at the *Journal of Cheminformatics*.
 
 ---
 
-There is a familiar shape to a molecular property prediction paper. Take a transformer pretrained on a few hundred million SMILES strings. Fine-tune it on your endpoint. Report a number. Compare that number to a graph neural network baseline — usually one you copied out of someone else's table, trained on someone else's split, with someone else's preprocessing. Declare a win.
+There is a familiar shape to a molecular property prediction paper. Take a transformer pretrained on a few hundred million SMILES strings. Fine-tune it on your endpoint. Report a number. Compare that number to a graph neural network baseline - usually one you copied out of someone else's table, trained on someone else's split, with someone else's preprocessing. Declare a win.
 
 We wanted to find out what survives when you take that comparison seriously.
 
@@ -30,13 +30,13 @@ PEARL is not one model. It is a **four-rung ladder**, designed so that each rung
 
 And crucially, three **controls that sit outside the ladder**, trained in-house on the same splits:
 
-- **PC-only** — a tree ensemble on the 473 descriptors alone. No language model anywhere in the pipeline.
-- **Chemprop** — the D-MPNN, retrained by us rather than cited.
-- **GCN** — a hand-rolled GINConv graph network, same protocol.
+- **PC-only** - a tree ensemble on the 473 descriptors alone. No language model anywhere in the pipeline.
+- **Chemprop** - the D-MPNN, retrained by us rather than cited.
+- **GCN** - a hand-rolled GINConv graph network, same protocol.
 
 PC-only is the rung-zero control, and it turns out to be the most interesting method in the paper.
 
-**The backbones.** ChemBERTa-2 (77M params, MLM and MTR variants, 384-dim embeddings), MolFormer-XL (~46M params, linear attention, 768-dim), and Uni-Mol — an SE(3)-equivariant transformer that consumes explicit 3D atomic coordinates from ETKDGv3 + MMFF94 conformers, and emits a 2560-dim vector.
+**The backbones.** ChemBERTa-2 (77M params, MLM and MTR variants, 384-dim embeddings), MolFormer-XL (~46M params, linear attention, 768-dim), and Uni-Mol - an SE(3)-equivariant transformer that consumes explicit 3D atomic coordinates from ETKDGv3 + MMFF94 conformers, and emits a 2560-dim vector.
 
 **The datasets.** Seven, spanning all three task types:
 
@@ -86,14 +86,14 @@ The obvious way to do retrieval-augmentation for molecules is to pull nearest ne
 RAFE avoids all three by retrieving from a **fixed external corpus**: ZINC-250k, 249,455 drug-like molecules with no overlap with any split in the study, carrying only label-free properties (logP, QED, synthetic accessibility).
 
 ![The RAFE pipeline](images/RAFE_Framework_v2.png)
-*RAFE in detail. ZINC-250k is re-embedded by each dataset's own fine-tuned model, indexed in FAISS, and queried by cosine similarity. Four feature groups are extracted from the retrieved neighbourhood and concatenated with the embedding and the descriptors. (Note: the figure labels the RAFE block as 69-dim; the final manuscript uses the corrected count of 60.)*
+*RAFE in detail. ZINC-250k is re-embedded by each dataset's own fine-tuned model, indexed in FAISS, and queried by cosine similarity. Four feature groups are extracted from the retrieved neighbourhood and concatenated with the embedding and the descriptors.*
 
 For every molecule, we query the k ∈ {10, 20} nearest ZINC neighbours and extract four groups:
 
-- **(a) Physicochemical neighbourhood profile** (18 features) — mean/std/similarity-weighted means of logP, QED, SAS
-- **(b) Neighbourhood density** (5) — nearest-neighbour similarity, mean/std of k-neighbour similarity
-- **(c) Embedding centroid** (34) — PCA-32 of the neighbour centroid (fit on train only), plus similarity-to-centroid and spread
-- **(d) Tanimoto structural** (3) — Morgan Tanimoto to top-1 and top-5, Murcko scaffold overlap
+- **(a) Physicochemical neighbourhood profile** (18 features) - mean/std/similarity-weighted means of logP, QED, SAS
+- **(b) Neighbourhood density** (5) - nearest-neighbour similarity, mean/std of k-neighbour similarity
+- **(c) Embedding centroid** (34) - PCA-32 of the neighbour centroid (fit on train only), plus similarity-to-centroid and spread
+- **(d) Tanimoto structural** (3) - Morgan Tanimoto to top-1 and top-5, Murcko scaffold overlap
 
 Sixty dimensions, appended to `[CLM embedding | 473 PC features]`. FAISS `GpuIndexFlatIP` gives sub-2ms exact cosine search at 249k × 768. At prediction time RAFE adds roughly **0.13 s per molecule**, and tree inference is under a millisecond. Indexing the whole library costs about 4.4 minutes for a SMILES model.
 
@@ -104,7 +104,7 @@ It is, in other words, genuinely cheap. The question is whether it buys anything
 ## 4. The headline results
 
 ![Results across all seven datasets](images/results_summary_v2.png)
-*Mean ± SE (10,000-resample bootstrap) of the primary metric — MCC for classification, Spearman for regression — for every method on every dataset. Stars mark the point-estimate winner.*
+*Mean ± SE (10,000-resample bootstrap) of the primary metric - MCC for classification, Spearman for regression — for every method on every dataset. Stars mark the point-estimate winner.*
 
 Read that figure honestly and three things stand out.
 
@@ -118,7 +118,7 @@ Read that figure honestly and three things stand out.
 
 ## 5. The part that should change how you write your next benchmark
 
-Single-run best-of-grid numbers are optimistic — they are the maximum of many draws, selected on the test set. So we re-ran the entire configuration grid with five seeds, and separately built a **controlled matrix**: same code, same splits, same test molecules, same tuning budget, three trees, five seeds, one embedding configuration per dataset.
+Single-run best-of-grid numbers are optimistic - they are the maximum of many draws, selected on the test set. So we re-ran the entire configuration grid with five seeds, and separately built a **controlled matrix**: same code, same splits, same test molecules, same tuning budget, three trees, five seeds, one embedding configuration per dataset.
 
 ![The controlled comparison](images/controlled_matrix_v3.png)
 *Controlled comparison. Each panel is one dataset; the four columns are PC-only, FT Embed, FT Embed+PC and RAFE. Thick line = mean over trees, markers = individual tree models. Everything within a panel sees identical molecules.*
@@ -131,9 +131,9 @@ Here is what 24 paired comparisons with bootstrap intervals say:
 >
 > **RAFE is significantly *below* PC-only in 4 of 24** (hERG with all three trees, Flavor with XGBoost) — and never significantly above it.
 
-The five-seed means temper the single-run picture without overturning it. On DILI, the winning RAFE configuration holds up under repetition — 0.697 ± 0.008 across seeds, against 0.693 ± 0.019 for FT Embed+PC — and what survives most clearly is RAFE's consistent benefit over the fine-tuned embedding alone (+0.072 with XGBoost, +0.039 with LightGBM, averaged over eight embedding/loss combinations). But with n=96, every interval there is wide.
+The five-seed means temper the single-run picture without overturning it. On DILI, the winning RAFE configuration holds up under repetition - 0.697 ± 0.008 across seeds, against 0.693 ± 0.019 for FT Embed+PC - and what survives most clearly is RAFE's consistent benefit over the fine-tuned embedding alone (+0.072 with XGBoost, +0.039 with LightGBM, averaged over eight embedding/loss combinations). But with n=96, every interval there is wide.
 
-Across all 21 best-configuration rows, the single-run value exceeds the five-seed mean in **17**. And the best configuration is statistically separable from its runner-up in **1 of 21 rows** — which means the identity of "the best configuration" is itself mostly noise.
+Across all 21 best-configuration rows, the single-run value exceeds the five-seed mean in **17**. And the best configuration is statistically separable from its runner-up in **1 of 21 rows** - which means the identity of "the best configuration" is itself mostly noise.
 
 Mean rank across seven methods and seven datasets:
 
@@ -147,7 +147,7 @@ Mean rank across seven methods and seven datasets:
 Three methods inside six-tenths of a rank. A seven-way ranking over seven datasets cannot resolve a margin that small, and we say so in the paper.
 
 ![Five-seed configuration grid](images/grid_heatmap_v5.png)
-*Five-seed mean test metric over the complete configuration grid — rows are embedding × loss, columns are stage × tree. Red box marks the best cell. The flatness within each panel is the point.*
+*Five-seed mean test metric over the complete configuration grid - rows are embedding × loss, columns are stage × tree. Red box marks the best cell. The flatness within each panel is the point.*
 
 ---
 
@@ -155,14 +155,14 @@ Three methods inside six-tenths of a rank. A seven-way ranking over seven datase
 
 We ran the ablations you would want someone to run before believing a retrieval result.
 
-**Feature groups.** Adding or removing any of the four groups moves the score by ≤0.02 in 85% of 72 dataset-by-arm cells. The 11 larger shifts are all *decreases*, and all on BACE, DILI and Half-Life — the three smallest test sets in the study. No single group carries the effect.
+**Feature groups.** Adding or removing any of the four groups moves the score by ≤0.02 in 85% of 72 dataset-by-arm cells. The 11 larger shifts are all *decreases*, and all on BACE, DILI and Half-Life - the three smallest test sets in the study. No single group carries the effect.
 
 **Retrieval settings.** We swept k from 1 to 100 and compared CLM-cosine retrieval against Morgan-Tanimoto retrieval and against **five independent draws of random neighbours**. Of 49 paired comparisons, 2 exclude zero, and both differences are smaller than 0.011.
 
 ![Retrieval robustness](images/retrieval_robustness_v3.png)
 *Left: effect of the number of retrieved neighbours, as a difference to k=10. Right: effect of retrieval strategy, as a difference to CLM-cosine. Error bars on the random bars span five independent draws.*
 
-Random neighbours work as well as similar ones. That is the sentence that reframes the whole method. RAFE is not doing analogue lookup — it is supplying **a coarse description of where the molecule sits in drug-like chemical space**, and a random sample of ZINC describes that just as well as a careful nearest-neighbour search does.
+Random neighbours work as well as similar ones. That is the sentence that reframes the whole method. RAFE is not doing analogue lookup - it is supplying **a coarse description of where the molecule sits in drug-like chemical space**, and a random sample of ZINC describes that just as well as a careful nearest-neighbour search does.
 
 **Coverage.** This is consistent with how well ZINC-250k actually covers the task chemistry: median maximum Morgan-Tanimoto similarity of **0.40** across 34,018 molecules, with only about 5% having a neighbour at 0.6 or above. BACE is the worst covered (median 0.338).
 
@@ -235,7 +235,7 @@ A **task-matched retrieval library** is the obvious test of whether RAFE's ceili
 
 **PEARL: Parameter-Efficient Adaptation with Retrieval-Augmented Learning for Molecular Property Prediction** — accepted at the *Journal of Cheminformatics*.
 
-Kavya Agrawal, Sukrit Gupta, Yundong Zhou, Chengliang Yin, Halima Bensmail, Raghvendra Mall.
+Kavya Agrawal, Sukrit Gupta, Yundong Zhou, Chengliang Yin, Halima Bensmail*, Raghvendra Mall*.
 
 All code — TDC data curation, the RAFE pipeline, and every in-house baseline — is at **[github.com/raghvendra5688/PEARL](https://github.com/raghvendra5688/PEARL)**.
 
