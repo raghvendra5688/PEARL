@@ -1,0 +1,297 @@
+\relax 
+\bibstyle{sn-basic}
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\Newlabel{1}{1}
+\Newlabel{2}{2}
+\Newlabel{3}{3}
+\Newlabel{4}{4}
+\Newlabel{5}{5}
+\citation{vaswani2017attention}
+\citation{ahmad2022chemberta2,huang2020deeppurpose}
+\citation{ross2022molformer}
+\citation{ahmad2022chemberta2}
+\citation{zhou2023unimol}
+\citation{hu2021lora}
+\citation{gomez2018automatic}
+\citation{johnson2021faiss}
+\citation{yang2019chemprop}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{2}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{2}{Introduction}{section.1}{}}
+\citation{huang2021tdc}
+\citation{wang2016herg}
+\citation{xu2019dili}
+\citation{wang2016caco2}
+\citation{obach2008half}
+\citation{chithrananda2020chemberta}
+\citation{ahmad2022chemberta2}
+\citation{ross2022molformer}
+\citation{zhou2023unimol}
+\citation{edwards2022molt5}
+\citation{livne2024nach0}
+\citation{hu2025omnimol}
+\citation{fang2022geometry}
+\citation{li2023kpgt}
+\citation{su2026litenexus}
+\citation{li2026survey}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces PEARL workflow. Molecules are processed by one of three CLM families (ChemBERTa, MolFormer, Uni-Mol) with LoRA adapters. Task-specific embeddings are fused with molecular PC features and ZINC-250k retrieval features, then passed to tree-based classifiers/regressors. Uni-Mol also encodes 3D ETKDGv3 conformers via an SE(3) representation. The ladder spans both classification and regression targets (including Caco-2, Half-Life) and is benchmarked against in-house Chemprop/GCN/PC-only baselines run under the same protocol.}}{4}{figure.caption.2}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:workflow}{{1}{4}{PEARL workflow. Molecules are processed by one of three CLM families (ChemBERTa, MolFormer, Uni-Mol) with LoRA adapters. Task-specific embeddings are fused with molecular PC features and ZINC-250k retrieval features, then passed to tree-based classifiers/regressors. Uni-Mol also encodes 3D ETKDGv3 conformers via an SE(3) representation. The ladder spans both classification and regression targets (including Caco-2, Half-Life) and is benchmarked against in-house Chemprop/GCN/PC-only baselines run under the same protocol}{figure.caption.2}{}}
+\citation{yang2019chemprop}
+\citation{xiong2020attentivefp}
+\citation{rong2020grover}
+\citation{xia2023molecbert}
+\citation{huang2021tdc}
+\citation{wang2016herg}
+\citation{xu2019dili}
+\citation{wang2016caco2}
+\citation{obach2008half}
+\citation{hu2021lora}
+\citation{balne2024peft}
+\citation{xu2023peftreview}
+\citation{fu2023effectiveness}
+\citation{harod2025effichem}
+\citation{lewis2020rag}
+\citation{liu2022kpgt}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{5}{section.2}\protected@file@percent }
+\newlabel{sec:related_work}{{2}{5}{Related Work}{section.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Molecular Property Prediction}{5}{subsection.2.1}\protected@file@percent }
+\newlabel{sec:related_mpp}{{2.1}{5}{Molecular Property Prediction}{subsection.2.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Parameter-Efficient Fine-Tuning (PEFT)}{5}{subsection.2.2}\protected@file@percent }
+\newlabel{sec:related_peft}{{2.2}{5}{Parameter-Efficient Fine-Tuning (PEFT)}{subsection.2.2}{}}
+\citation{martins2012bayesian}
+\citation{wu2018moleculenet}
+\citation{zimmermann2024fart}
+\citation{wu2018moleculenet}
+\citation{ramsundar2019deep}
+\citation{huang2021tdc}
+\citation{wang2016herg}
+\citation{xu2019dili}
+\citation{wang2016caco2}
+\citation{obach2008half}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Retrieval-Augmented Generation (RAG)}{6}{subsection.2.3}\protected@file@percent }
+\newlabel{sec:related_rag}{{2.3}{6}{Retrieval-Augmented Generation (RAG)}{subsection.2.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Materials and Methods}{6}{section.3}\protected@file@percent }
+\newlabel{sec:pearl_arch}{{3}{6}{Materials and Methods}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Datasets}{6}{subsection.3.1}\protected@file@percent }
+\newlabel{sec:datasets}{{3.1}{6}{Datasets}{subsection.3.1}{}}
+\citation{ramsundar2019deep}
+\citation{zimmermann2024fart}
+\citation{zimmermann2024fart}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.1.1}Data Splits and Class Distribution}{7}{subsubsection.3.1.1}\protected@file@percent }
+\newlabel{sec:data_splits}{{3.1.1}{7}{Data Splits and Class Distribution}{subsubsection.3.1.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Structural summary of the seven PEARL benchmark datasets.}}{7}{table.caption.3}\protected@file@percent }
+\newlabel{tab:dataset_summary}{{1}{7}{Structural summary of the seven PEARL benchmark datasets}{table.caption.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Problem Formulation}{7}{subsection.3.2}\protected@file@percent }
+\newlabel{sec:problem_formulation}{{3.2}{7}{Problem Formulation}{subsection.3.2}{}}
+\citation{ahmad2022chemberta2}
+\citation{chithrananda2020chemberta}
+\citation{kim2023pubchem}
+\citation{ross2022molformer}
+\citation{choromanski2021rethinking}
+\citation{heo2024rotary}
+\citation{isard2009distributed}
+\citation{kim2023pubchem}
+\citation{irwin2020zinc20}
+\citation{zhou2023unimol}
+\citation{hu2021lora}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Base CLM Backbone Architecture}{8}{subsection.3.3}\protected@file@percent }
+\newlabel{sec:pretrained_clms}{{3.3}{8}{Base CLM Backbone Architecture}{subsection.3.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Parameter-Efficient Adaptation (LoRA)}{8}{subsection.3.4}\protected@file@percent }
+\newlabel{sec:lora}{{3.4}{8}{Parameter-Efficient Adaptation (LoRA)}{subsection.3.4}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.4.1}LoRA for ChemBERTa and MolFormer}{9}{subsubsection.3.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.4.2}LoRA for Uni-Mol}{9}{subsubsection.3.4.2}\protected@file@percent }
+\newlabel{fig:lora-architecture}{{2a}{10}{\relax }{figure.caption.4}{}}
+\newlabel{sub@fig:lora-architecture}{{a}{10}{\relax }{figure.caption.4}{}}
+\newlabel{fig:rafe}{{2b}{10}{\relax }{figure.caption.4}{}}
+\newlabel{sub@fig:rafe}{{b}{10}{\relax }{figure.caption.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces PEARL's two architectural components. \textbf  {(a)} Low-Rank Adaptation (LoRA): a low-rank adaptation framework fine-tunes frozen transformer weights (Q/K/V layers) using trainable low-rank matrices (A, B), enabling efficient adaptation to task-specific molecular datasets including binary (hERG, DILI), multi-class (Flavor), and regression (Caco-2, Half-Life) targets. \textbf  {(b)} Retrieval-Augmented Feature Enhancement (RAFE) pipeline: a query molecule is embedded by a task-specific finetuned CLM; the embedding retrieves $k$ nearest chemical neighbors from the ZINC-250k FAISS index (re-built independently per dataset). Four feature groups are extracted (physico-chemical neighborhood profile, density/isolation, embedding centroid, Tanimoto similarity), yielding a 60-dim RAFE vector concatenated with the CLM embedding and PC features for tree-based classification or regression.}}{10}{figure.caption.4}\protected@file@percent }
+\newlabel{fig:method_components}{{2}{10}{PEARL's two architectural components. \textbf {(a)} Low-Rank Adaptation (LoRA): a low-rank adaptation framework fine-tunes frozen transformer weights (Q/K/V layers) using trainable low-rank matrices (A, B), enabling efficient adaptation to task-specific molecular datasets including binary (hERG, DILI), multi-class (Flavor), and regression (Caco-2, Half-Life) targets. \textbf {(b)} Retrieval-Augmented Feature Enhancement (RAFE) pipeline: a query molecule is embedded by a task-specific finetuned CLM; the embedding retrieves $k$ nearest chemical neighbors from the ZINC-250k FAISS index (re-built independently per dataset). Four feature groups are extracted (physico-chemical neighborhood profile, density/isolation, embedding centroid, Tanimoto similarity), yielding a 60-dim RAFE vector concatenated with the CLM embedding and PC features for tree-based classification or regression}{figure.caption.4}{}}
+\citation{lewis2020rag}
+\citation{gomez2018automatic}
+\citation{irwin2020zinc20}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}Retrieval-Augmented Learning: the RAFE Component}{11}{subsection.3.5}\protected@file@percent }
+\newlabel{sec:rafe}{{3.5}{11}{Retrieval-Augmented Learning: the RAFE Component}{subsection.3.5}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.5.1}Design Rationale and External Knowledge Base}{11}{subsubsection.3.5.1}\protected@file@percent }
+\newlabel{sec:zinc_rationale}{{3.5.1}{11}{Design Rationale and External Knowledge Base}{subsubsection.3.5.1}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.5.2}Vector Indexing with FAISS}{11}{subsubsection.3.5.2}\protected@file@percent }
+\newlabel{sec:vector_faiss}{{3.5.2}{11}{Vector Indexing with FAISS}{subsubsection.3.5.2}{}}
+\citation{johnson2021faiss}
+\citation{akiba2019optuna}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.5.3}Chemical Neighborhood Feature Extraction}{12}{subsubsection.3.5.3}\protected@file@percent }
+\newlabel{sec:feature_extraction}{{3.5.3}{12}{Chemical Neighborhood Feature Extraction}{subsubsection.3.5.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.6}The PEARL Framework: Operational Ladder and Baselines}{12}{subsection.3.6}\protected@file@percent }
+\newlabel{sec:pearl_ladder}{{3.6}{12}{The PEARL Framework: Operational Ladder and Baselines}{subsection.3.6}{}}
+\citation{yang2019chemprop}
+\citation{chen2016xgboost}
+\citation{ke2017lightgbm}
+\citation{prokhorenkova2018catboost}
+\citation{akiba2019optuna}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.7}Loss Functions for Class Imbalance and Regression}{13}{subsection.3.7}\protected@file@percent }
+\newlabel{sec:loss_functions}{{3.7}{13}{Loss Functions for Class Imbalance and Regression}{subsection.3.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.8}Tree-Based Prediction Models}{13}{subsection.3.8}\protected@file@percent }
+\newlabel{sec:tree_models}{{3.8}{13}{Tree-Based Prediction Models}{subsection.3.8}{}}
+\citation{yang2019chemprop}
+\citation{yang2019chemprop}
+\citation{rong2020grover}
+\citation{xiong2020attentivefp}
+\citation{xia2023molecbert}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Experimental Setup and Benchmarking}{14}{section.4}\protected@file@percent }
+\newlabel{sec:experimental_setup}{{4}{14}{Experimental Setup and Benchmarking}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Baseline Models}{14}{subsection.4.1}\protected@file@percent }
+\newlabel{sec:baselines}{{4.1}{14}{Baseline Models}{subsection.4.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Evaluation Protocol, Model Selection and Statistics}{14}{subsection.4.2}\protected@file@percent }
+\newlabel{sec:eval_protocol}{{4.2}{14}{Evaluation Protocol, Model Selection and Statistics}{subsection.4.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Metrics.}{14}{section*.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Tuning and model selection.}{14}{section*.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Seeds and paired statistics.}{15}{section*.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Scope of the variability estimates.}{15}{section*.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Implementation.}{15}{section*.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Results and Discussion}{15}{section.5}\protected@file@percent }
+\newlabel{sec:results_discussion}{{5}{15}{Results and Discussion}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Main Benchmarking Results}{15}{subsection.5.1}\protected@file@percent }
+\newlabel{sec:main_results}{{5.1}{15}{Main Benchmarking Results}{subsection.5.1}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.1.1}Sequence of Comparisons}{15}{subsubsection.5.1.1}\protected@file@percent }
+\newlabel{sec:comparison_sequence}{{5.1.1}{15}{Sequence of Comparisons}{subsubsection.5.1.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Mean $\pm $ SE (10,000-resample bootstrap) of the primary ranking metric (MCC for classification, Spearman for regression) for every method across all seven PEARL benchmark datasets. Stars mark the point-estimate winner per dataset. Values are single runs of the best configuration of each method; the bars are descriptive and not a test of the difference.}}{16}{figure.caption.10}\protected@file@percent }
+\newlabel{fig:results_summary}{{3}{16}{Mean $\pm $ SE (10,000-resample bootstrap) of the primary ranking metric (MCC for classification, Spearman for regression) for every method across all seven PEARL benchmark datasets. Stars mark the point-estimate winner per dataset. Values are single runs of the best configuration of each method; the bars are descriptive and not a test of the difference}{figure.caption.10}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.1.2}BBBP Dataset Results}{16}{subsubsection.5.1.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.1.3}Flavor Dataset Results}{17}{subsubsection.5.1.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.1.4}BACE Dataset Results}{17}{subsubsection.5.1.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.1.5}TDC ADMET Group Results}{18}{subsubsection.5.1.5}\protected@file@percent }
+\newlabel{sec:new_datasets}{{5.1.5}{18}{TDC ADMET Group Results}{subsubsection.5.1.5}{}}
+\@writefile{toc}{\contentsline {paragraph}{hERG (Cardiac Ion-Channel Inhibition).}{18}{section*.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{DILI (Drug-Induced Liver Injury).}{18}{section*.12}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Caco-2 Permeability (Regression).}{19}{section*.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Half-Life (Regression).}{19}{section*.14}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Controlled Comparison of Representations}{19}{subsection.5.2}\protected@file@percent }
+\newlabel{sec:controlled}{{5.2}{19}{Controlled Comparison of Representations}{subsection.5.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Controlled comparison: mean test metric over five seeds for each representation, tree model and dataset (one embedding configuration per dataset; MCC for classification, Spearman for regression). Every row uses identical splits, test molecules and tuning budget.}}{20}{table.caption.15}\protected@file@percent }
+\newlabel{tab:controlled}{{2}{20}{Controlled comparison: mean test metric over five seeds for each representation, tree model and dataset (one embedding configuration per dataset; MCC for classification, Spearman for regression). Every row uses identical splits, test molecules and tuning budget}{table.caption.15}{}}
+\@writefile{toc}{\contentsline {paragraph}{Full same-tree tables.}{20}{section*.18}\protected@file@percent }
+\newlabel{fig:matrix}{{4a}{21}{\relax }{figure.caption.16}{}}
+\newlabel{sub@fig:matrix}{{a}{21}{\relax }{figure.caption.16}{}}
+\newlabel{fig:ladder}{{4b}{21}{\relax }{figure.caption.16}{}}
+\newlabel{sub@fig:ladder}{{b}{21}{\relax }{figure.caption.16}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Controlled comparison of the PEARL stages. Both panels use the primary ranking metric (MCC, or Spearman for Caco-2 and Half-Life). \textbf  {(a)} The comparison of Table~\ref {tab:controlled}, one panel per dataset configuration (BACE appears twice, for its MolFormer and its Uni-Mol embedding). The horizontal axis steps through the four representations in ladder order and the vertical axis is the five-seed mean; the thick bar is the mean over the three trees and the black markers are the individual trees (circle XGBoost, square LightGBM, triangle CatBoost). Splits, test molecules, tuning budget and seeds are identical at every point. \textbf  {(b)} Mean difference between stages, one row per dataset, over the embedding-loss-tree configurations matched across both stages in the supplementary tables: FT Embed$+$PC versus FT Embed, RAFE versus FT Embed, and RAFE versus FT Embed$+$PC. Bars are 95\% bootstrap intervals over configurations, so a bar crossing the zero line indicates no detectable difference. These intervals are descriptive, because the configurations share one test set.}}{21}{figure.caption.16}\protected@file@percent }
+\newlabel{fig:controlled_comparison}{{4}{21}{Controlled comparison of the PEARL stages. Both panels use the primary ranking metric (MCC, or Spearman for Caco-2 and Half-Life). \textbf {(a)} The comparison of Table~\ref {tab:controlled}, one panel per dataset configuration (BACE appears twice, for its MolFormer and its Uni-Mol embedding). The horizontal axis steps through the four representations in ladder order and the vertical axis is the five-seed mean; the thick bar is the mean over the three trees and the black markers are the individual trees (circle XGBoost, square LightGBM, triangle CatBoost). Splits, test molecules, tuning budget and seeds are identical at every point. \textbf {(b)} Mean difference between stages, one row per dataset, over the embedding-loss-tree configurations matched across both stages in the supplementary tables: FT Embed$+$PC versus FT Embed, RAFE versus FT Embed, and RAFE versus FT Embed$+$PC. Bars are 95\% bootstrap intervals over configurations, so a bar crossing the zero line indicates no detectable difference. These intervals are descriptive, because the configurations share one test set}{figure.caption.16}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Cost-performance view of the PEARL ladder, one panel per dataset. The horizontal axis is the added pipeline cost along the frozen-embedding ladder (FT Embed $\rightarrow $ $+$PC $\rightarrow $ $+$RAFE) and the vertical axis is the best configuration of each stage, labelled with the embedding, loss and tree that produced it; the faint dots behind each stage are all of its configurations. The black staircase is the Pareto frontier, which a stage joins only by exceeding every cheaper stage by more than $0.005$ (filled marker: on the frontier, hollow marker: dominated by a cheaper stage), and the green dashed line is the best end-to-end LoRA value for reference. Unlike Figure~\ref {fig:controlled_comparison}, this figure uses the single-run values of the supplementary tables, and the inset panel restates how to read it.}}{22}{figure.caption.17}\protected@file@percent }
+\newlabel{fig:pareto}{{5}{22}{Cost-performance view of the PEARL ladder, one panel per dataset. The horizontal axis is the added pipeline cost along the frozen-embedding ladder (FT Embed $\rightarrow $ $+$PC $\rightarrow $ $+$RAFE) and the vertical axis is the best configuration of each stage, labelled with the embedding, loss and tree that produced it; the faint dots behind each stage are all of its configurations. The black staircase is the Pareto frontier, which a stage joins only by exceeding every cheaper stage by more than $0.005$ (filled marker: on the frontier, hollow marker: dominated by a cheaper stage), and the green dashed line is the best end-to-end LoRA value for reference. Unlike Figure~\ref {fig:controlled_comparison}, this figure uses the single-run values of the supplementary tables, and the inset panel restates how to read it}{figure.caption.17}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Best Configuration per Dataset on Five-Seed Means}{22}{subsection.5.3}\protected@file@percent }
+\newlabel{sec:best_configs}{{5.3}{22}{Best Configuration per Dataset on Five-Seed Means}{subsection.5.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Best configuration per dataset and stage, judged on five-seed test means (XGBoost and LightGBM). ``Single run'' is the best value of the same modality in the original tables. Table~\ref {tab:runnerup} gives the runner-up configuration of each row and the paired difference to it.}}{23}{table.caption.19}\protected@file@percent }
+\newlabel{tab:best_configs}{{3}{23}{Best configuration per dataset and stage, judged on five-seed test means (XGBoost and LightGBM). ``Single run'' is the best value of the same modality in the original tables. Table~\ref {tab:runnerup} gives the runner-up configuration of each row and the paired difference to it}{table.caption.19}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Runner-up configuration for each row of Table~\ref {tab:best_configs}, with the difference between the best and the runner-up configuration and its paired 95\% bootstrap interval. Bold marks the one row whose interval excludes zero.}}{24}{table.caption.20}\protected@file@percent }
+\newlabel{tab:runnerup}{{4}{24}{Runner-up configuration for each row of Table~\ref {tab:best_configs}, with the difference between the best and the runner-up configuration and its paired 95\% bootstrap interval. Bold marks the one row whose interval excludes zero}{table.caption.20}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Five-seed mean test metric over the full configuration grid, for all seven datasets (one panel each, the seventh centred below the two full rows). Within a panel, rows are embedding and loss combinations and columns are the nine stage-by-tree cells (FT Embed, FT Embed$+$PC and RAFE, each with XGBoost, LightGBM and CatBoost); colour and the printed value give the five-seed mean of MCC, or of Spearman for Caco-2 and Half-Life. The red box marks the best cell of that dataset. Each panel has its own colour scale, so colours are comparable within a dataset but not across datasets.}}{25}{figure.caption.21}\protected@file@percent }
+\newlabel{fig:grid}{{6}{25}{Five-seed mean test metric over the full configuration grid, for all seven datasets (one panel each, the seventh centred below the two full rows). Within a panel, rows are embedding and loss combinations and columns are the nine stage-by-tree cells (FT Embed, FT Embed$+$PC and RAFE, each with XGBoost, LightGBM and CatBoost); colour and the printed value give the five-seed mean of MCC, or of Spearman for Caco-2 and Half-Life. The red box marks the best cell of that dataset. Each panel has its own colour scale, so colours are comparable within a dataset but not across datasets}{figure.caption.21}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Conventional Fingerprints and Descriptors}{25}{subsection.5.4}\protected@file@percent }
+\newlabel{sec:fingerprints}{{5.4}{25}{Conventional Fingerprints and Descriptors}{subsection.5.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Fingerprint and descriptor baselines (best tree per cell; MCC for classification, Spearman for regression). Three seeds on the smaller datasets and one on hERG and Flavor.}}{26}{table.caption.23}\protected@file@percent }
+\newlabel{tab:fingerprints}{{5}{26}{Fingerprint and descriptor baselines (best tree per cell; MCC for classification, Spearman for regression). Three seeds on the smaller datasets and one on hERG and Flavor}{table.caption.23}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}What Does RAFE Add?}{26}{subsection.5.5}\protected@file@percent }
+\newlabel{sec:rafe_effectiveness}{{5.5}{26}{What Does RAFE Add?}{subsection.5.5}{}}
+\@writefile{toc}{\contentsline {paragraph}{Feature groups.}{26}{section*.24}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces RAFE feature-group ablation (five-seed means, each dataset at its own tree). Columns under ``Added to FT$+$PC'' add one group to FT Embed+PC; columns under ``Removed from RAFE'' drop one group from full RAFE. A: physicochemical neighborhood, B: density, C: centroid, D: Tanimoto.}}{27}{table.caption.25}\protected@file@percent }
+\newlabel{tab:groups}{{6}{27}{RAFE feature-group ablation (five-seed means, each dataset at its own tree). Columns under ``Added to FT$+$PC'' add one group to FT Embed+PC; columns under ``Removed from RAFE'' drop one group from full RAFE. A: physicochemical neighborhood, B: density, C: centroid, D: Tanimoto}{table.caption.25}{}}
+\@writefile{toc}{\contentsline {paragraph}{Retrieval metric and neighbor count.}{27}{section*.26}\protected@file@percent }
+\newlabel{fig:groups}{{7a}{28}{\relax }{figure.caption.27}{}}
+\newlabel{sub@fig:groups}{{a}{28}{\relax }{figure.caption.27}{}}
+\newlabel{fig:retrieval}{{7b}{28}{\relax }{figure.caption.27}{}}
+\newlabel{sub@fig:retrieval}{{b}{28}{\relax }{figure.caption.27}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces RAFE ablation controls. \textbf  {(a)} Change relative to FT Embed+PC for each feature-group arm (RAFE-X: RAFE without group X). \textbf  {(b)} Left: effect of the number of retrieved neighbors (difference to $k=10$). Right: effect of the retrieval strategy (difference to CLM-cosine retrieval; error bars show the spread over the five random draws).}}{28}{figure.caption.27}\protected@file@percent }
+\newlabel{fig:rafe_ablation}{{7}{28}{RAFE ablation controls. \textbf {(a)} Change relative to FT Embed+PC for each feature-group arm (RAFE-X: RAFE without group X). \textbf {(b)} Left: effect of the number of retrieved neighbors (difference to $k=10$). Right: effect of the retrieval strategy (difference to CLM-cosine retrieval; error bars show the spread over the five random draws)}{figure.caption.27}{}}
+\@writefile{toc}{\contentsline {paragraph}{Complementarity with the embedding and descriptors.}{28}{section*.28}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Left: per-molecule gain of RAFE over FT Embed+PC by ZINC-250k coverage tercile. Right: held-out R\textsuperscript  {2} of each RAFE group predicted from the embedding and the descriptors.}}{29}{figure.caption.29}\protected@file@percent }
+\newlabel{fig:e10}{{8}{29}{Left: per-molecule gain of RAFE over FT Embed+PC by ZINC-250k coverage tercile. Right: held-out R\textsuperscript {2} of each RAFE group predicted from the embedding and the descriptors}{figure.caption.29}{}}
+\@writefile{toc}{\contentsline {paragraph}{Label-free variants.}{29}{section*.30}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.6}Coverage of the Chemical Space by ZINC-250k}{29}{subsection.5.6}\protected@file@percent }
+\newlabel{sec:coverage}{{5.6}{29}{Coverage of the Chemical Space by ZINC-250k}{subsection.5.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Coverage of the dataset molecules by ZINC-250k (maximum Morgan-Tanimoto similarity).}}{30}{table.caption.32}\protected@file@percent }
+\newlabel{tab:coverage}{{7}{30}{Coverage of the dataset molecules by ZINC-250k (maximum Morgan-Tanimoto similarity)}{table.caption.32}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Coverage of the task chemistry by the ZINC-250k retrieval corpus. The first seven panels show a joint UMAP embedding of ECFP4 bit vectors (Jaccard metric), one panel per dataset: grey points are a 30{,}000-molecule random subsample of ZINC-250k, shown identically in every panel, and pink points are that dataset's molecules (all splits, subsampled to at most 2{,}500). Each panel title gives the dataset size and the percentage of its molecules with a ZINC-250k neighbor at Tanimoto $\geq 0.4$. The eighth panel overlays, for all seven datasets, the distribution of each molecule's maximum ECFP4 Tanimoto similarity to ZINC-250k, the quantity summarized in Table~\ref {tab:coverage}. UMAP coordinates are a non-linear projection, so distances in the plot are qualitative.}}{30}{figure.caption.33}\protected@file@percent }
+\newlabel{fig:umap}{{9}{30}{Coverage of the task chemistry by the ZINC-250k retrieval corpus. The first seven panels show a joint UMAP embedding of ECFP4 bit vectors (Jaccard metric), one panel per dataset: grey points are a 30{,}000-molecule random subsample of ZINC-250k, shown identically in every panel, and pink points are that dataset's molecules (all splits, subsampled to at most 2{,}500). Each panel title gives the dataset size and the percentage of its molecules with a ZINC-250k neighbor at Tanimoto $\geq 0.4$. The eighth panel overlays, for all seven datasets, the distribution of each molecule's maximum ECFP4 Tanimoto similarity to ZINC-250k, the quantity summarized in Table~\ref {tab:coverage}. UMAP coordinates are a non-linear projection, so distances in the plot are qualitative}{figure.caption.33}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.7}3D Information, ECFP4 and Conformers}{30}{subsection.5.7}\protected@file@percent }
+\newlabel{sec:3d_ecfp}{{5.7}{30}{3D Information, ECFP4 and Conformers}{subsection.5.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces 3D versus ECFP4 within the Uni-Mol vector (XGBoost, five seeds; MCC, and Spearman for Caco-2).}}{31}{table.caption.35}\protected@file@percent }
+\newlabel{tab:3d_ecfp}{{8}{31}{3D versus ECFP4 within the Uni-Mol vector (XGBoost, five seeds; MCC, and Spearman for Caco-2)}{table.caption.35}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Conformer-seed sensitivity on BACE (five conformer seeds times three tree seeds).}}{31}{table.caption.37}\protected@file@percent }
+\newlabel{tab:conformers}{{9}{31}{Conformer-seed sensitivity on BACE (five conformer seeds times three tree seeds)}{table.caption.37}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.8}Efficiency Analysis}{31}{subsection.5.8}\protected@file@percent }
+\newlabel{sec:efficiency}{{5.8}{31}{Efficiency Analysis}{subsection.5.8}{}}
+\@writefile{toc}{\contentsline {paragraph}{Computational cost.}{32}{section*.38}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Runtime of the pipeline stages.}}{32}{table.caption.39}\protected@file@percent }
+\newlabel{tab:runtime}{{10}{32}{Runtime of the pipeline stages}{table.caption.39}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.9}Comparison with External Baselines}{32}{subsection.5.9}\protected@file@percent }
+\newlabel{sec:external_comparison}{{5.9}{32}{Comparison with External Baselines}{subsection.5.9}{}}
+\citation{yang2019chemprop}
+\citation{rong2020grover}
+\citation{xia2023molecbert}
+\citation{zhou2023unimol}
+\citation{ross2022molformer}
+\citation{zimmermann2024fart}
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces AUC comparison with published external baselines on MoleculeNet scaffold splits (BACE/BBBP/Flavor only). \textsuperscript  {a}~Mean~$\pm $~std over multiple seeds (cited source). \textsuperscript  {b}~PEARL point estimate. ``-''~= not reported.}}{33}{table.caption.40}\protected@file@percent }
+\newlabel{tab:external_main}{{11}{33}{AUC comparison with published external baselines on MoleculeNet scaffold splits (BACE/BBBP/Flavor only). \textsuperscript {a}~Mean~$\pm $~std over multiple seeds (cited source). \textsuperscript {b}~PEARL point estimate. ``-''~= not reported}{table.caption.40}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.10}Discussion}{33}{subsection.5.10}\protected@file@percent }
+\newlabel{sec:bace_discussion}{{5.10}{33}{Discussion}{subsection.5.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.11}Interpreting the Performance Metrics}{34}{subsection.5.11}\protected@file@percent }
+\newlabel{sec:metrics}{{5.11}{34}{Interpreting the Performance Metrics}{subsection.5.11}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Half-Life. Left: Spearman versus R\textsuperscript  {2} (hours) over the supplementary configurations. Right: R\textsuperscript  {2} in hours versus on the log1p scale for the descriptor and fingerprint baselines.}}{35}{figure.caption.41}\protected@file@percent }
+\newlabel{fig:halflife}{{10}{35}{Half-Life. Left: Spearman versus R\textsuperscript {2} (hours) over the supplementary configurations. Right: R\textsuperscript {2} in hours versus on the log1p scale for the descriptor and fingerprint baselines}{figure.caption.41}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Conclusion and Future Work}{35}{section.6}\protected@file@percent }
+\newlabel{sec:conclusion}{{6}{35}{Conclusion and Future Work}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Limitations}{35}{subsection.6.1}\protected@file@percent }
+\newlabel{sec:limitations}{{6.1}{35}{Limitations}{subsection.6.1}{}}
+\citation{livne2024nach0}
+\citation{hu2025omnimol}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Future Directions}{36}{subsection.6.2}\protected@file@percent }
+\newlabel{sec:future_work}{{6.2}{36}{Future Directions}{subsection.6.2}{}}
+\newlabel{sec:supplementary}{{6.2}{37}{Supplementary Material}{section*.43}{}}
+\bibdata{sn-bibliography}
+\bibcite{ahmad2022chemberta2}{{1}{2022}{{Ahmad et~al.}}{{Ahmad, Simon, Chithrananda, Grand, and Ramsundar}}}
+\bibcite{akiba2019optuna}{{2}{2019}{{Akiba et~al.}}{{Akiba, Sano, Yanase, Ohta, and Koyama}}}
+\bibcite{balne2024peft}{{3}{2024}{{Balne et~al.}}{{Balne, Bhaduri, Roy, Jain, and Chadha}}}
+\@writefile{toc}{\contentsline {subparagraph}{List of Abbreviations}{38}{table.caption.46}\protected@file@percent }
+\bibcite{chen2016xgboost}{{4}{2016}{{Chen and Guestrin}}{{}}}
+\bibcite{chithrananda2020chemberta}{{5}{2020}{{Chithrananda et~al.}}{{Chithrananda, Grand, and Ramsundar}}}
+\bibcite{choromanski2021rethinking}{{6}{2021}{{Choromanski et~al.}}{{Choromanski, Likhosherstov, Dohan, Song, Gane, Sarlos, Hawkins, Davis, Mohiuddin, Kaiser, Belanger, Colwell, and Weller}}}
+\bibcite{edwards2022molt5}{{7}{2022}{{Edwards et~al.}}{{Edwards, Lai, Ros, Honke, Cho, and Ji}}}
+\bibcite{fang2022geometry}{{8}{2022}{{Fang et~al.}}{{}}}
+\bibcite{fu2023effectiveness}{{9}{2023}{{Fu et~al.}}{{Fu, Yang, So, Lam, Bing, and Collier}}}
+\bibcite{gomez2018automatic}{{10}{2018}{{G{\'o}mez-Bombarelli et~al.}}{{G{\'o}mez-Bombarelli, Wei, Duvenaud, Hern{\'a}ndez-Lobato, S{\'a}nchez-Lengeling, Sheberla, Aguilera-Iparraguirre, Hirzel, Adams, and Aspuru-Guzik}}}
+\bibcite{harod2025effichem}{{11}{2025}{{Harod et~al.}}{{Harod, Agrawal, Simeone, Ceccarelli, Gupta, and Mall}}}
+\bibcite{heo2024rotary}{{12}{2024}{{Heo et~al.}}{{Heo, Park, Han, and Yun}}}
+\bibcite{hu2025omnimol}{{13}{2025}{{Hu et~al.}}{{Hu, Li, Yuan, Song, Zhao, and Wang}}}
+\bibcite{hu2021lora}{{14}{2021}{{Hu et~al.}}{{Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and Chen}}}
+\bibcite{huang2020deeppurpose}{{15}{2020}{{Huang et~al.}}{{Huang, Fu, Glass, Zitnik, Xiao, and Sun}}}
+\bibcite{huang2021tdc}{{16}{2021}{{Huang et~al.}}{{Huang, Fu, Gao, Zhao, Roohani, Leskovec, Coley, Xiao, Sun, and Zitnik}}}
+\bibcite{irwin2020zinc20}{{17}{2020}{{Irwin et~al.}}{{Irwin, Tang, Young, Dandarchuluun, Wong, Khurelbaatar, Moroz, Mayfield, and Sayle}}}
+\bibcite{isard2009distributed}{{18}{2009}{{Isard and Yu}}{{}}}
+\bibcite{johnson2021faiss}{{19}{2021}{{Johnson et~al.}}{{Johnson, Douze, and J{\'e}gou}}}
+\bibcite{ke2017lightgbm}{{20}{2017}{{Ke et~al.}}{{Ke, Meng, Finley, Wang, Chen, Ma, Ye, and Liu}}}
+\bibcite{kim2023pubchem}{{21}{2023}{{Kim et~al.}}{{Kim, Chen, Cheng, Gindulyte, He, He, Li, Shoemaker, Thiessen, Yu et~al.}}}
+\bibcite{lewis2020rag}{{22}{2020}{{Lewis et~al.}}{{Lewis, Perez, Piktus, Petroni, Karpukhin, Goyal, K{\"u}ttler, Lewis, Yih, Rockt{\"a}schel, Riedel, and Kiela}}}
+\bibcite{li2023kpgt}{{23}{2023}{{Li et~al.}}{{}}}
+\bibcite{li2026survey}{{24}{2026}{{Li et~al.}}{{}}}
+\bibcite{liu2022kpgt}{{25}{2022}{{Li et~al.}}{{Li, Zhao, and Zeng}}}
+\bibcite{livne2024nach0}{{26}{2024}{{Livne et~al.}}{{Livne, Miftahutdinov, Tutubalina, Kuznetsov, Polykovskiy, Brundyn, Jhunjhunwala, Costa, Aliper, Aspuru-Guzik et~al.}}}
+\bibcite{martins2012bayesian}{{27}{2012}{{Martins et~al.}}{{Martins, Teixeira, Pinheiro, and Falcao}}}
+\bibcite{obach2008half}{{28}{2008}{{Obach et~al.}}{{Obach, Lombardo, and Waters}}}
+\bibcite{prokhorenkova2018catboost}{{29}{2018}{{Prokhorenkova et~al.}}{{Prokhorenkova, Gusev, Vorobev, Dorogush, and Gulin}}}
+\bibcite{ramsundar2019deep}{{30}{2019}{{Ramsundar et~al.}}{{Ramsundar, Eastman, Walters, Pande, Leswing, and Wu}}}
+\bibcite{rong2020grover}{{31}{2020}{{Rong et~al.}}{{Rong, Bian, Xu, Xie, Wei, Huang, and Huang}}}
+\bibcite{ross2022molformer}{{32}{2022}{{Ross et~al.}}{{Ross, Belgodere, Chenthamarakshan, Padhi, Mroueh, and Das}}}
+\bibcite{su2026litenexus}{{33}{2026}{{Su et~al.}}{{}}}
+\bibcite{vaswani2017attention}{{34}{2017}{{Vaswani et~al.}}{{Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, and Polosukhin}}}
+\bibcite{wang2016caco2}{{35}{2016{}}{{Wang et~al.}}{{Wang, Dong, Deng, Zhu, Wen, Yao, Lu, Wang, and Cao}}}
+\bibcite{wang2016herg}{{36}{2016{}}{{Wang et~al.}}{{Wang, Sun, Liu, Li, Li, and Hou}}}
+\bibcite{wu2018moleculenet}{{37}{2018}{{Wu et~al.}}{{Wu, Ramsundar, Feinberg, Gomes, Geniesse, Pappu, Leswing, and Pande}}}
+\bibcite{xia2023molecbert}{{38}{2023}{{Xia et~al.}}{{Xia, Zhao, Hu, Gao, Tan, Liu, Li, and Li}}}
+\bibcite{xiong2020attentivefp}{{39}{2020}{{Xiong et~al.}}{{Xiong, Wang, Liu, Zhong, Wan, Li, Li, Luo, Chen, Jiang, and Zheng}}}
+\bibcite{xu2023peftreview}{{40}{2023}{{Xu et~al.}}{{Xu, Xie, Qin, Tao, and Wang}}}
+\bibcite{xu2019dili}{{41}{2015}{{Xu et~al.}}{{Xu, Dai, Chen, Gao, Pei, and Lai}}}
+\bibcite{yang2019chemprop}{{42}{2019}{{Yang et~al.}}{{Yang, Swanson, Jin, Coley, Eiden, Gao, Guzman-Perez, Hopper, Kelley, Mathea, Palmer, Settels, Jaakkola, Jensen, and Barzilay}}}
+\bibcite{zhou2023unimol}{{43}{2023}{{Zhou et~al.}}{{Zhou, Gao, Ding, Zheng, Xu, Wei, Zhang, and Ke}}}
+\bibcite{zimmermann2024fart}{{44}{2025}{{Zimmermann et~al.}}{{Zimmermann, Sieben, Seng, Pestlin, and G{\"o}rlich}}}
+\gdef \@abspage@last{43}

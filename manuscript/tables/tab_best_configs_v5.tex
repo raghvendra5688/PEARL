@@ -1,0 +1,38 @@
+% Table 3 for PEARL_ChemInfo_v5: the best-configuration half of tab_best_configs.tex, values
+% unchanged. Splitting the seven-column original in two lets both halves set at \footnotesize inside
+% the 372pt text block, instead of one table shrunk by \adjustbox to roughly half that size.
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}llL{0.30\textwidth}cc@{}}
+\toprule
+Dataset & Stage & Best configuration (embedding, loss / tree) & \shortstack[c]{Test, 5-seed\\mean $\pm$ SD} & \shortstack[c]{Single\\run} \\
+\midrule
+\multirow{3}{*}{BACE} & FT Embed & MolFormer FL / CatBoost & 0.549 $\pm$ 0.016 & 0.557 \\
+ & FT Embed$+$PC & MolFormer FL / CatBoost & 0.556 $\pm$ 0.014 & 0.550 \\
+ & RAFE & MolFormer WL / LightGBM & 0.553 $\pm$ 0.017 & 0.561 \\
+\addlinespace
+\multirow{3}{*}{BBBP} & FT Embed & MolFormer FL / XGBoost & 0.783 $\pm$ 0.010 & 0.787 \\
+ & FT Embed$+$PC & MolFormer FL / XGBoost & 0.785 $\pm$ 0.016 & 0.789 \\
+ & RAFE & MolFormer FL / XGBoost & 0.779 $\pm$ 0.009 & 0.798 \\
+\addlinespace
+\multirow{3}{*}{Caco-2} & FT Embed & ChemBERTa-MTR Huber / CatBoost & 0.809 $\pm$ 0.008 & 0.821 \\
+ & FT Embed$+$PC & ChemBERTa-MTR Huber / CatBoost & 0.833 $\pm$ 0.005 & 0.827 \\
+ & RAFE & ChemBERTa-MTR Huber / CatBoost & 0.833 $\pm$ 0.005 & 0.835 \\
+\addlinespace
+\multirow{3}{*}{DILI} & FT Embed & Uni-Mol WL / CatBoost & 0.630 $\pm$ 0.026 & 0.673 \\
+ & FT Embed$+$PC & Uni-Mol FL / XGBoost & 0.693 $\pm$ 0.019 & 0.703 \\
+ & RAFE & Uni-Mol FL / XGBoost & 0.697 $\pm$ 0.008 & 0.790 \\
+\addlinespace
+\multirow{3}{*}{Flavor} & FT Embed & MolFormer WL / CatBoost & 0.789 $\pm$ 0.004 & 0.793 \\
+ & FT Embed$+$PC & Uni-Mol FL / XGBoost & 0.791 $\pm$ 0.004 & 0.801 \\
+ & RAFE & Uni-Mol FL / XGBoost & 0.796 $\pm$ 0.010 & 0.804 \\
+\addlinespace
+\multirow{3}{*}{Half-Life} & FT Embed & MolFormer Huber / CatBoost & 0.604 $\pm$ 0.024 & 0.623 \\
+ & FT Embed$+$PC & MolFormer Huber / CatBoost & 0.596 $\pm$ 0.027 & 0.593 \\
+ & RAFE & MolFormer Huber / CatBoost & 0.577 $\pm$ 0.018 & 0.568 \\
+\addlinespace
+\multirow{3}{*}{hERG} & FT Embed & MolFormer WL / LightGBM & 0.574 $\pm$ 0.005 & 0.580 \\
+ & FT Embed$+$PC & Uni-Mol FL / LightGBM & 0.591 $\pm$ 0.007 & 0.602 \\
+ & RAFE & Uni-Mol FL / LightGBM & 0.589 $\pm$ 0.010 & 0.589 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,48 @@
+This is BibTeX, Version 0.99d (TeX Live 2024)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: PEARL_ChemInfo_v5.aux
+The style file: sn-basic.bst
+Database file #1: sn-bibliography.bib
+sn-basic.bst [2024/07/19 v1.1 bibliography style]
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+You've used 44 entries,
+            3567 wiz_defined-function locations,
+            973 strings with 16602 characters,
+and the built_in function-call counts, 43143 in all, are:
+= -- 3976
+> -- 2364
+< -- 16
++ -- 889
+- -- 724
+* -- 3836
+:= -- 6326
+add.period$ -- 62
+call.type$ -- 44
+change.case$ -- 525
+chr.to.int$ -- 43
+cite$ -- 44
+duplicate$ -- 2885
+empty$ -- 3088
+format.name$ -- 864
+if$ -- 8973
+int.to.chr$ -- 2
+int.to.str$ -- 1
+missing$ -- 305
+newline$ -- 141
+num.names$ -- 176
+pop$ -- 1179
+preamble$ -- 1
+purify$ -- 452
+quote$ -- 0
+skip$ -- 1184
+stack$ -- 0
+substring$ -- 3102
+swap$ -- 809
+text.length$ -- 10
+text.prefix$ -- 0
+top$ -- 1
+type$ -- 393
+warning$ -- 0
+while$ -- 217
+width$ -- 0
+write$ -- 511

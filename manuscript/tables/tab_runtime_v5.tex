@@ -1,0 +1,21 @@
+% Table 9 for PEARL_ChemInfo_v5: same values as tab_runtime.tex. The two columns are widened to the
+% full text block, the one-off and per-query stages are grouped, dataset names are spelled as in the
+% rest of the paper, and the duplicated restatement of the single-molecule total is dropped.
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}L{0.42\textwidth}L{0.54\textwidth}@{}}
+\toprule
+Stage & Cost \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{One-off, per dataset}} \\[2pt]
+LoRA fine-tuning, one run (lower bound) & median 13 s, IQR 6-43 s, max 540 s \\
+Library embedding, SMILES models (6 variants) & 4.4 min (hERG), 4.2 min (DILI) \\
+Library embedding, Uni-Mol & hERG 8.4 h, DILI 9.1 h, Caco-2 1.7 h \\
+Tree stage per cell, 20 trials / 5-fold CV / fit (upper bound, shared server) & XGBoost median 639 s, IQR 398-888 s; LightGBM median 213 s, IQR 33-778 s; CatBoost median 1560 s, IQR 833-4380 s \\
+\addlinespace
+\multicolumn{2}{@{}l}{\textit{At prediction time}} \\[2pt]
+RAFE, one molecule & retrieval 125.8 ms, features 3.8 ms, total 129.6 ms \\
+RAFE, 192 molecules & retrieval 139.8 ms, features 456.2 ms, total 596.0 ms (3.10 ms per molecule) \\
+XGBoost inference, one molecule & 0.5 ms \\
+\bottomrule
+\end{tabular}

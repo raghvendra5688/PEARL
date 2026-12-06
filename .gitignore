@@ -12,6 +12,7 @@ __pycache__/
 *.pyo
 *.pyd
 .Python
+.venv/
 
 # Large data directories (regenerate with scripts)
 data/conformers/

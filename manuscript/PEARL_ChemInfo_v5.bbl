@@ -1,0 +1,141 @@
+\begin{thebibliography}{44}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{\url{https://doi.org/#1}}
+\providecommand{\eprint}[2][]{\url{#2}}
+ \bibcommenthead
+
+\bibitem[{Ahmad et~al.(2022)Ahmad, Simon, Chithrananda, Grand, and Ramsundar}]{ahmad2022chemberta2}
+Ahmad W, Simon E, Chithrananda S, et~al (2022) {ChemBERTa-2}: Towards chemical foundation models. arXiv preprint arXiv:220901712 \doi{10.48550/arXiv.2209.01712}
+
+\bibitem[{Akiba et~al.(2019)Akiba, Sano, Yanase, Ohta, and Koyama}]{akiba2019optuna}
+Akiba T, Sano S, Yanase T, et~al (2019) Optuna: a next-generation hyperparameter optimization framework. In: Proceedings of the 25th ACM SIGKDD International Conference on Knowledge Discovery \& Data Mining, pp 2623--2631, \doi{10.1145/3292500.3330701}
+
+\bibitem[{Balne et~al.(2024)Balne, Bhaduri, Roy, Jain, and Chadha}]{balne2024peft}
+Balne CCS, Bhaduri S, Roy T, et~al (2024) Parameter efficient fine tuning: A comprehensive analysis across applications. arXiv preprint arXiv:240413506 \doi{10.48550/arXiv.2404.13506}
+
+\bibitem[{Chen and Guestrin(2016)}]{chen2016xgboost}
+Chen T, Guestrin C (2016) {XGBoost}: A scalable tree boosting system. In: Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, pp 785--794, \doi{10.1145/2939672.2939785}
+
+\bibitem[{Chithrananda et~al.(2020)Chithrananda, Grand, and Ramsundar}]{chithrananda2020chemberta}
+Chithrananda S, Grand G, Ramsundar B (2020) {ChemBERTa}: large-scale self-supervised pretraining for molecular property prediction. arXiv preprint arXiv:201009885 \doi{10.48550/arXiv.2010.09885}
+
+\bibitem[{Choromanski et~al.(2021)Choromanski, Likhosherstov, Dohan, Song, Gane, Sarlos, Hawkins, Davis, Mohiuddin, Kaiser, Belanger, Colwell, and Weller}]{choromanski2021rethinking}
+Choromanski K, Likhosherstov V, Dohan D, et~al (2021) Rethinking attention with performers. In: International Conference on Learning Representations
+
+\bibitem[{Edwards et~al.(2022)Edwards, Lai, Ros, Honke, Cho, and Ji}]{edwards2022molt5}
+Edwards C, Lai T, Ros K, et~al (2022) Translation between molecules and natural language. In: Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing, pp 375--413, \doi{10.18653/v1/2022.emnlp-main.26}
+
+\bibitem[{Fang et~al.(2022)}]{fang2022geometry}
+Fang, et~al (2022) Geometry-enhanced molecular representation learning for property prediction. Nature Machine Intelligence \doi{10.1038/s42256-021-00438-4}
+
+\bibitem[{Fu et~al.(2023)Fu, Yang, So, Lam, Bing, and Collier}]{fu2023effectiveness}
+Fu Z, Yang H, So AMC, et~al (2023) On the effectiveness of parameter-efficient fine-tuning. In: Proceedings of the AAAI Conference on Artificial Intelligence, pp 12799--12807, \doi{10.1609/aaai.v37i11.26505}
+
+\bibitem[{G{\'o}mez-Bombarelli et~al.(2018)G{\'o}mez-Bombarelli, Wei, Duvenaud, Hern{\'a}ndez-Lobato, S{\'a}nchez-Lengeling, Sheberla, Aguilera-Iparraguirre, Hirzel, Adams, and Aspuru-Guzik}]{gomez2018automatic}
+G{\'o}mez-Bombarelli R, Wei JN, Duvenaud D, et~al (2018) Automatic chemical design using a data-driven continuous representation of molecules. ACS Central Science 4(2):268--276. \doi{10.1021/acscentsci.7b00572}
+
+\bibitem[{Harod et~al.(2025)Harod, Agrawal, Simeone, Ceccarelli, Gupta, and Mall}]{harod2025effichem}
+Harod H, Agrawal K, Simeone I, et~al (2025) {EffiChem}: Efficient adaptation of chemical language models for molecular property prediction. SSRN Electronic Journal \doi{10.2139/ssrn.5699182}
+
+\bibitem[{Heo et~al.(2024)Heo, Park, Han, and Yun}]{heo2024rotary}
+Heo B, Park S, Han D, et~al (2024) Rotary position embedding for vision transformer. In: European Conference on Computer Vision. Springer, pp 289--305, \doi{10.1007/978-3-031-72684-2_17}
+
+\bibitem[{Hu et~al.(2025)Hu, Li, Yuan, Song, Zhao, and Wang}]{hu2025omnimol}
+Hu C, Li H, Yuan Y, et~al (2025) {Omni-Mol}: Multitask molecular model for any-to-any modalities. In: The Thirty-ninth Annual Conference on Neural Information Processing Systems
+
+\bibitem[{Hu et~al.(2021)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and Chen}]{hu2021lora}
+Hu EJ, Shen Y, Wallis P, et~al (2021) {LoRA}: Low-rank adaptation of large language models. arXiv preprint arXiv:210609685 \doi{10.48550/arXiv.2106.09685}
+
+\bibitem[{Huang et~al.(2020)Huang, Fu, Glass, Zitnik, Xiao, and Sun}]{huang2020deeppurpose}
+Huang K, Fu T, Glass LM, et~al (2020) {DeepPurpose}: a deep learning library for drug--target interaction prediction. Bioinformatics 36(22--23):5545--5547. \doi{10.1093/bioinformatics/btaa1005}
+
+\bibitem[{Huang et~al.(2021)Huang, Fu, Gao, Zhao, Roohani, Leskovec, Coley, Xiao, Sun, and Zitnik}]{huang2021tdc}
+Huang K, Fu T, Gao W, et~al (2021) Therapeutics data commons: Machine learning datasets and tasks for drug discovery and development. Advances in Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track
+
+\bibitem[{Irwin et~al.(2020)Irwin, Tang, Young, Dandarchuluun, Wong, Khurelbaatar, Moroz, Mayfield, and Sayle}]{irwin2020zinc20}
+Irwin JJ, Tang KG, Young J, et~al (2020) {ZINC20}---a free ultralarge-scale chemical database for ligand discovery. Journal of Chemical Information and Modeling 60(12):6065--6073. \doi{10.1021/acs.jcim.0c00675}
+
+\bibitem[{Isard and Yu(2009)}]{isard2009distributed}
+Isard M, Yu Y (2009) Distributed data-parallel computing using a high-level programming language. In: Proceedings of the 2009 ACM SIGMOD International Conference on Management of Data, pp 987--994, \doi{10.1145/1559845.1559962}
+
+\bibitem[{Johnson et~al.(2021)Johnson, Douze, and J{\'e}gou}]{johnson2021faiss}
+Johnson J, Douze M, J{\'e}gou H (2021) Billion-scale similarity search with {GPUs}. IEEE Transactions on Big Data 7(3):535--547. \doi{10.1109/tbdata.2019.2921572}
+
+\bibitem[{Ke et~al.(2017)Ke, Meng, Finley, Wang, Chen, Ma, Ye, and Liu}]{ke2017lightgbm}
+Ke G, Meng Q, Finley T, et~al (2017) {LightGBM}: A highly efficient gradient boosting decision tree. In: Advances in Neural Information Processing Systems, pp 3149--3157
+
+\bibitem[{Kim et~al.(2023)Kim, Chen, Cheng, Gindulyte, He, He, Li, Shoemaker, Thiessen, Yu et~al.}]{kim2023pubchem}
+Kim S, Chen J, Cheng T, et~al (2023) {PubChem} 2023 update. Nucleic Acids Research 51(D1):D1373--D1380. \doi{10.1093/nar/gkac956}
+
+\bibitem[{Lewis et~al.(2020)Lewis, Perez, Piktus, Petroni, Karpukhin, Goyal, K{\"u}ttler, Lewis, Yih, Rockt{\"a}schel, Riedel, and Kiela}]{lewis2020rag}
+Lewis P, Perez E, Piktus A, et~al (2020) Retrieval-augmented generation for knowledge-intensive {NLP} tasks. In: Advances in Neural Information Processing Systems, pp 9459--9474
+
+\bibitem[{Li et~al.(2023)}]{li2023kpgt}
+Li, et~al (2023) {KPGT}: Knowledge-guided pre-training of graph transformer for molecular property prediction. Nature Communications \doi{10.1038/s41467-023-43214-1}
+
+\bibitem[{Li et~al.(2026)}]{li2026survey}
+Li, et~al (2026) Deep learning for molecular property prediction in the foundation-model era: a survey and benchmark. Journal of Chemical Theory and Computation \doi{10.1021/acs.jctc.5c02081}
+
+\bibitem[{Li et~al.(2022)Li, Zhao, and Zeng}]{liu2022kpgt}
+Li H, Zhao D, Zeng J (2022) {KPGT}: Knowledge-guided pre-training of graph transformer for molecular property prediction. Proceedings of the 28th {ACM SIGKDD} Conference on Knowledge Discovery and Data Mining pp 1102--1112. \doi{10.1145/3534678.3539426}
+
+\bibitem[{Livne et~al.(2024)Livne, Miftahutdinov, Tutubalina, Kuznetsov, Polykovskiy, Brundyn, Jhunjhunwala, Costa, Aliper, Aspuru-Guzik et~al.}]{livne2024nach0}
+Livne M, Miftahutdinov Z, Tutubalina E, et~al (2024) {nach0}: multimodal natural and chemical languages foundation model. Chemical Science 15(22):8380--8389. \doi{10.1039/d4sc00966e}
+
+\bibitem[{Martins et~al.(2012)Martins, Teixeira, Pinheiro, and Falcao}]{martins2012bayesian}
+Martins IF, Teixeira AL, Pinheiro L, et~al (2012) A {Bayesian} approach to in silico blood-brain barrier penetration modeling. Journal of Chemical Information and Modeling 52(6):1686--1697. \doi{10.1021/ci300124c}
+
+\bibitem[{Obach et~al.(2008)Obach, Lombardo, and Waters}]{obach2008half}
+Obach RS, Lombardo F, Waters NJ (2008) Trend analysis of a database of intravenous pharmacokinetic parameters in humans for 670 drug compounds. Drug Metabolism and Disposition 36(7). \doi{10.1124/dmd.108.020479}
+
+\bibitem[{Prokhorenkova et~al.(2018)Prokhorenkova, Gusev, Vorobev, Dorogush, and Gulin}]{prokhorenkova2018catboost}
+Prokhorenkova L, Gusev G, Vorobev A, et~al (2018) {CatBoost}: unbiased boosting with categorical features. In: Advances in Neural Information Processing Systems
+
+\bibitem[{Ramsundar et~al.(2019)Ramsundar, Eastman, Walters, Pande, Leswing, and Wu}]{ramsundar2019deep}
+Ramsundar B, Eastman P, Walters P, et~al (2019) Deep Learning for the Life Sciences. O'Reilly Media
+
+\bibitem[{Rong et~al.(2020)Rong, Bian, Xu, Xie, Wei, Huang, and Huang}]{rong2020grover}
+Rong Y, Bian Y, Xu T, et~al (2020) Self-supervised graph transformer on large-scale molecular data. In: Advances in Neural Information Processing Systems, pp 12559--12571, \urlprefix\url{https://proceedings.neurips.cc/paper/2020/hash/94aef38441efa3380a3bed3faf1f9d5d-Abstract.html}
+
+\bibitem[{Ross et~al.(2022)Ross, Belgodere, Chenthamarakshan, Padhi, Mroueh, and Das}]{ross2022molformer}
+Ross J, Belgodere B, Chenthamarakshan V, et~al (2022) Large-scale chemical language representations capture molecular structure and properties. Nature Machine Intelligence 4(12):1256--1264. \doi{10.1038/s42256-022-00580-7}
+
+\bibitem[{Su et~al.(2026)}]{su2026litenexus}
+Su, et~al (2026) {LiTENexus}: a physics-informed operator injecting quantum-chemical information for molecular property prediction. ChemRxiv \doi{10.26434/chemrxiv.15003380/v1}
+
+\bibitem[{Vaswani et~al.(2017)Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, and Polosukhin}]{vaswani2017attention}
+Vaswani A, Shazeer N, Parmar N, et~al (2017) Attention is all you need. In: Advances in Neural Information Processing Systems
+
+\bibitem[{Wang et~al.(2016{\natexlab{a}})Wang, Dong, Deng, Zhu, Wen, Yao, Lu, Wang, and Cao}]{wang2016caco2}
+Wang NN, Dong J, Deng YH, et~al (2016{\natexlab{a}}) {ADME} properties evaluation in drug discovery: Prediction of {Caco-2} cell permeability using a combination of {NSGA-II} and boosting. Journal of Chemical Information and Modeling 56(4):763--773. \doi{10.1021/acs.jcim.5b00642}
+
+\bibitem[{Wang et~al.(2016{\natexlab{b}})Wang, Sun, Liu, Li, Li, and Hou}]{wang2016herg}
+Wang S, Sun H, Liu H, et~al (2016{\natexlab{b}}) {ADMET} evaluation in drug discovery. 16. predicting {hERG} blockers by combining multiple pharmacophores and machine learning approaches. Molecular Pharmaceutics 13(8):2855--2866. \doi{10.1021/acs.molpharmaceut.6b00471}
+
+\bibitem[{Wu et~al.(2018)Wu, Ramsundar, Feinberg, Gomes, Geniesse, Pappu, Leswing, and Pande}]{wu2018moleculenet}
+Wu Z, Ramsundar B, Feinberg EN, et~al (2018) {MoleculeNet}: a benchmark for molecular machine learning. Chemical Science 9(2):513--530. \doi{10.1039/c7sc02664a}
+
+\bibitem[{Xia et~al.(2023)Xia, Zhao, Hu, Gao, Tan, Liu, Li, and Li}]{xia2023molecbert}
+Xia J, Zhao C, Hu B, et~al (2023) {Mole-BERT}: Rethinking pre-training graph neural networks for molecules. In: The Eleventh International Conference on Learning Representations, \doi{10.26434/chemrxiv-2023-dngg4}
+
+\bibitem[{Xiong et~al.(2020)Xiong, Wang, Liu, Zhong, Wan, Li, Li, Luo, Chen, Jiang, and Zheng}]{xiong2020attentivefp}
+Xiong Z, Wang D, Liu X, et~al (2020) Pushing the boundaries of molecular representation for drug discovery with the graph attention mechanism. Journal of Medicinal Chemistry 63(16):8749--8760. \doi{10.1021/acs.jmedchem.9b00959}
+
+\bibitem[{Xu et~al.(2023)Xu, Xie, Qin, Tao, and Wang}]{xu2023peftreview}
+Xu L, Xie H, Qin SZJ, et~al (2023) Parameter-efficient fine-tuning methods for pretrained language models: A critical review and assessment. arXiv preprint arXiv:231212148 \doi{10.1109/tpami.2026.3657354}
+
+\bibitem[{Xu et~al.(2015)Xu, Dai, Chen, Gao, Pei, and Lai}]{xu2019dili}
+Xu Y, Dai Z, Chen F, et~al (2015) Deep learning for drug-induced liver injury. Journal of Chemical Information and Modeling 55(10). \doi{10.1021/acs.jcim.5b00238}
+
+\bibitem[{Yang et~al.(2019)Yang, Swanson, Jin, Coley, Eiden, Gao, Guzman-Perez, Hopper, Kelley, Mathea, Palmer, Settels, Jaakkola, Jensen, and Barzilay}]{yang2019chemprop}
+Yang K, Swanson K, Jin W, et~al (2019) Analyzing learned molecular representations for property prediction. Journal of Chemical Information and Modeling 59(8):3370--3388. \doi{10.1021/acs.jcim.9b00237}
+
+\bibitem[{Zhou et~al.(2023)Zhou, Gao, Ding, Zheng, Xu, Wei, Zhang, and Ke}]{zhou2023unimol}
+Zhou G, Gao Z, Ding Q, et~al (2023) {Uni-Mol}: A universal {3D} molecular representation learning framework. In: The Eleventh International Conference on Learning Representations, \doi{10.26434/chemrxiv-2022-jjm0j-v3}
+
+\bibitem[{Zimmermann et~al.(2025)Zimmermann, Sieben, Seng, Pestlin, and G{\"o}rlich}]{zimmermann2024fart}
+Zimmermann Y, Sieben L, Seng H, et~al (2025) A chemical language model for molecular taste prediction. npj Science of Food 9:122. \doi{10.1038/s41538-025-00474-z}
+
+\end{thebibliography}

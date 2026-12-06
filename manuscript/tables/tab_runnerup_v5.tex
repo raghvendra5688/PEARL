@@ -1,0 +1,37 @@
+% Table 4 for PEARL_ChemInfo_v5: the runner-up half of tab_best_configs.tex, values unchanged.
+% Paired with Table 3, which lists the best configuration of each dataset and stage.
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}llL{0.33\textwidth}L{0.27\textwidth}@{}}
+\toprule
+Dataset & Stage & Runner-up configuration (test mean) & Best minus runner-up [95\% CI] \\
+\midrule
+\multirow{3}{*}{BACE} & FT Embed & MolFormer WL / CatBoost (0.546) & $+$0.003 [$-$0.066, $+$0.070] \\
+ & FT Embed$+$PC & MolFormer WL / LightGBM (0.549) & $+$0.008 [$-$0.064, $+$0.077] \\
+ & RAFE & MolFormer FL / CatBoost (0.551) & $+$0.002 [$-$0.066, $+$0.073] \\
+\addlinespace
+\multirow{3}{*}{BBBP} & FT Embed & MolFormer FL / LightGBM (0.768) & $+$0.015 [$-$0.014, $+$0.048] \\
+ & FT Embed$+$PC & MolFormer FL / CatBoost (0.768) & $+$0.017 [$-$0.024, $+$0.061] \\
+ & RAFE & MolFormer WL / CatBoost (0.771) & $+$0.008 [$-$0.054, $+$0.072] \\
+\addlinespace
+\multirow{3}{*}{Caco-2} & FT Embed & ChemBERTa-MTR Huber / LightGBM (0.789) & \textbf{$+$0.020 [$+$0.002, $+$0.038]} \\
+ & FT Embed$+$PC & ChemBERTa-MTR Huber / LightGBM (0.819) & $+$0.014 [$-$0.004, $+$0.033] \\
+ & RAFE & ChemBERTa-MTR Huber / XGBoost (0.817) & $+$0.017 [$-$0.004, $+$0.038] \\
+\addlinespace
+\multirow{3}{*}{DILI} & FT Embed & ChemBERTa-MLM WL / CatBoost (0.628) & $+$0.002 [$-$0.171, $+$0.180] \\
+ & FT Embed$+$PC & Uni-Mol FL / LightGBM (0.690) & $+$0.003 [$-$0.044, $+$0.047] \\
+ & RAFE & Uni-Mol WL / XGBoost (0.677) & $+$0.020 [$-$0.050, $+$0.097] \\
+\addlinespace
+\multirow{3}{*}{Flavor} & FT Embed & ChemBERTa-MTR FL / CatBoost (0.787) & $+$0.002 [$-$0.016, $+$0.019] \\
+ & FT Embed$+$PC & MolFormer WL / CatBoost (0.789) & $+$0.002 [$-$0.014, $+$0.018] \\
+ & RAFE & Uni-Mol WL / XGBoost (0.790) & $+$0.006 [$-$0.002, $+$0.014] \\
+\addlinespace
+\multirow{3}{*}{Half-Life} & FT Embed & MolFormer Huber / XGBoost (0.592) & $+$0.012 [$-$0.037, $+$0.061] \\
+ & FT Embed$+$PC & MolFormer Huber / XGBoost (0.595) & $+$0.000 [$-$0.054, $+$0.055] \\
+ & RAFE & MolFormer Huber / XGBoost (0.559) & $+$0.017 [$-$0.036, $+$0.066] \\
+\addlinespace
+\multirow{3}{*}{hERG} & FT Embed & MolFormer WL / XGBoost (0.570) & $+$0.005 [$-$0.002, $+$0.011] \\
+ & FT Embed$+$PC & Uni-Mol FL / CatBoost (0.589) & $+$0.002 [$-$0.011, $+$0.015] \\
+ & RAFE & Uni-Mol FL / CatBoost (0.585) & $+$0.004 [$-$0.009, $+$0.016] \\
+\bottomrule
+\end{tabular}

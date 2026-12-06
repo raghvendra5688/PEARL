@@ -1,0 +1,16 @@
+% Table 8 for PEARL_ChemInfo_v5: same values as tab_conformers.tex. The two standard-deviation
+% columns are grouped under one spanning head instead of carrying long labels of their own, and the
+% numeric columns are right-aligned, so the table fits the text block.
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+ & & & \multicolumn{2}{c}{SD across} & Range over \\
+\cmidrule(lr){4-5}
+Input & Tree & Mean MCC & 5 conformers & 3 tree seeds & conformers \\
+\midrule
+3D vector (512-d) & LightGBM & 0.363 & 0.042 & 0.011 & 0.096 \\
+3D vector (512-d) & XGBoost & 0.349 & 0.045 & 0.006 & 0.099 \\
+3D $+$ ECFP4 (2560-d) & LightGBM & 0.428 & 0.024 & 0.011 & 0.063 \\
+3D $+$ ECFP4 (2560-d) & XGBoost & 0.411 & 0.022 & 0.007 & 0.049 \\
+\bottomrule
+\end{tabular}
